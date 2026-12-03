@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-03T00:10:47",
- "ultimo_dia": "2026-12-02",
- "ultimo_calculado": "2026-12-02",
- "latente_ultimo": 45078.32,
- "coste_ultimo": 2342382.81,
+ "generado": "2026-12-03T23:16:22",
+ "ultimo_dia": "2026-12-03",
+ "ultimo_calculado": "2026-12-03",
+ "latente_ultimo": 55624.41,
+ "coste_ultimo": 2351731.82,
  "provisionales": [],
  "serie": {
   "2025-12-12": -53168.72,
@@ -256,12 +256,13 @@
   "2026-11-27": 18314.6,
   "2026-11-30": 19705.27,
   "2026-12-01": 40481.05,
-  "2026-12-02": 45078.32
+  "2026-12-02": 58213.9,
+  "2026-12-03": 55624.41
  },
  "dias_descartados": [
   "2025-12-11"
  ],
- "congelados": 250,
+ "congelados": 251,
  "salud": {
   "semana": {
    "ok": true,
@@ -281,6 +282,6 @@
    "esperada": "2025-12-31",
    "motivo": ""
   },
-  "ultimo_dia": "2026-12-02"
+  "ultimo_dia": "2026-12-03"
  }
 }
