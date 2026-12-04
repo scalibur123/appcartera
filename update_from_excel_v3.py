@@ -375,18 +375,18 @@ def asegurar_serie_latentes():
 
 
 def leer_tipo_irpf():
-    """Tipo fiscal medio real: IRPF!F35, la misma celda que alimenta AA1 de la
+    """Tipo fiscal medio real: IRPF!E40, la misma celda que alimenta AA1 de la
     hoja 2026 ('TIPO FISCAL'). Si no se puede leer, se deja el que ya hubiera."""
     try:
         wb = openpyxl.load_workbook(open(str(EXCEL), "rb"), read_only=True, data_only=True)
-        v = wb["IRPF"].cell(35, 6).value
+        v = wb["IRPF"].cell(40, 5).value
         wb.close()
         if isinstance(v, (int, float)) and 0 < v < 1:
-            print(f"✅ Tipo fiscal leido de IRPF!F35: {v*100:.4f}%")
+            print(f"✅ Tipo fiscal leido de IRPF!E40: {v*100:.4f}%")
             return float(v)
-        print(f"⚠️  IRPF!F35 no es un tipo valido ({v!r}), se mantiene el anterior")
+        print(f"⚠️  IRPF!E40 no es un tipo valido ({v!r}), se mantiene el anterior")
     except Exception as e:
-        print(f"⚠️  No se puede leer IRPF!F35 ({e}), se mantiene el anterior")
+        print(f"⚠️  No se puede leer IRPF!E40 ({e}), se mantiene el anterior")
     return None
 
 
@@ -739,10 +739,10 @@ def leer_excel_con_mic():
     # Leer datos pestaña Mensual
     try:
         ws_m = wb['Mensual']
-        bruto_anual = ws_m['R13'].value or 0
-        neto_anual = ws_m['S13'].value or 0
-        equiv_bruto = ws_m['S15'].value or 0
-        neto_mensual = ws_m['J13'].value or 0
+        bruto_anual = ws_m['B25'].value or 0
+        neto_anual = ws_m['B31'].value or 0
+        equiv_bruto = ws_m['B39'].value or 0
+        neto_mensual = ws_m['C37'].value or 0
         # Plusvalías realizadas esta semana (no incluidas en F57 hasta el sábado)
         from datetime import date, timedelta
         hoy_d = date.today()
@@ -754,13 +754,13 @@ def leer_excel_con_mic():
             plusv = ws_ej.cell(row=row, column=25).value
             if fecha_v and hasattr(fecha_v, 'date') and fecha_v.date() >= lunes_d and plusv:
                 plusv_semana += plusv
-        sueldo_mensual_bruto = ws_m['N13'].value or 0
+        sueldo_mensual_bruto = ws_m['B37'].value or 0
         neto_anual_nomina = neto_mensual * 14
 
         # Promedios netos 2024/2026 desde pestaña Histórico
         ws_hist = wb['Histórico']
-        prom_neto_conservador = ws_hist['F30'].value or 0  # 14 pagas
-        prom_neto_optimista   = ws_hist['J30'].value or 0  # 12 pagas
+        prom_neto_conservador = ws_hist['K21'].value or 0  # 14 pagas
+        prom_neto_optimista   = ws_hist['K20'].value or 0  # 12 pagas
 
         def calcular_bruto_desde_neto(neto_anual):
             ss = 0.034
@@ -1347,7 +1347,7 @@ def leer_rendimiento_cartera():
                 total_mes = row[5]
             total_anual += row[5]
     ws_irpf = wb['IRPF']
-    tipo_irpf = ws_irpf.cell(35, 6).value or 0.20925
+    tipo_irpf = ws_irpf.cell(40, 5).value or 0.20925
     return {'mes': total_mes, 'mes_n': total_mes*(1-tipo_irpf), 'anual': total_anual, 'anual_n': total_anual*(1-tipo_irpf)}
 
 def leer_ganancias_realizadas():
