@@ -23,7 +23,7 @@
     "moneda": "EUR",
     "titulos": 131.0,
     "coste_eur": 14347.66,
-    "precio_excel": 189.7,
+    "precio_excel": 190.6,
     "fuente_resolucion": "override"
   },
   "ACX": {
@@ -32,7 +32,7 @@
     "moneda": "EUR",
     "titulos": 3358.0,
     "coste_eur": 39951.31,
-    "precio_excel": 14.46,
+    "precio_excel": 14.58,
     "fuente_resolucion": "override"
   },
   "ADS": {
@@ -50,7 +50,7 @@
     "moneda": "EUR",
     "titulos": 12.0,
     "coste_eur": 18257.76,
-    "precio_excel": 845.1,
+    "precio_excel": 845.7,
     "fuente_resolucion": "override"
   },
   "AED": {
@@ -59,7 +59,7 @@
     "moneda": "EUR",
     "titulos": 178.0,
     "coste_eur": 11976.6,
-    "precio_excel": 67.05,
+    "precio_excel": 66.25,
     "fuente_resolucion": "override"
   },
   "A": {
@@ -77,7 +77,7 @@
     "moneda": "EUR",
     "titulos": 190.0,
     "coste_eur": 11351,
-    "precio_excel": 66.96,
+    "precio_excel": 66.68,
     "fuente_resolucion": "override"
   },
   "ALM": {
@@ -86,7 +86,7 @@
     "moneda": "EUR",
     "titulos": 2562.0,
     "coste_eur": 29938.51,
-    "precio_excel": 10.84,
+    "precio_excel": 10.7,
     "fuente_resolucion": "override"
   },
   "ALO": {
@@ -95,7 +95,7 @@
     "moneda": "EUR",
     "titulos": 366.0,
     "coste_eur": 10018.42,
-    "precio_excel": 8.884,
+    "precio_excel": 8.862,
     "fuente_resolucion": "override"
   },
   "AMS": {
@@ -131,7 +131,7 @@
     "moneda": "EUR",
     "titulos": 8810.56,
     "coste_eur": 52849.8245,
-    "precio_excel": 4.705,
+    "precio_excel": 4.73,
     "fuente_resolucion": "override"
   },
   "ALGM": {
@@ -167,7 +167,7 @@
     "moneda": "EUR",
     "titulos": 425.0,
     "coste_eur": 15710,
-    "precio_excel": 49.08,
+    "precio_excel": 49.2,
     "fuente_resolucion": "override"
   },
   "MTS": {
@@ -176,7 +176,7 @@
     "moneda": "EUR",
     "titulos": 737.0,
     "coste_eur": 15123.72,
-    "precio_excel": 56.74,
+    "precio_excel": 56.58,
     "fuente_resolucion": "override"
   },
   "ARIS": {
@@ -203,7 +203,7 @@
     "moneda": "EUR",
     "titulos": 2385.0,
     "coste_eur": 12033.55,
-    "precio_excel": 6.46,
+    "precio_excel": 6.47,
     "fuente_resolucion": "override"
   },
   "ATO": {
@@ -212,7 +212,7 @@
     "moneda": "EUR",
     "titulos": 300.0,
     "coste_eur": 13305,
-    "precio_excel": 24.42,
+    "precio_excel": 24.06,
     "fuente_resolucion": "override"
   },
   "ADX": {
@@ -221,7 +221,7 @@
     "moneda": "EUR",
     "titulos": 6796.0,
     "coste_eur": 10495.032,
-    "precio_excel": 1.054,
+    "precio_excel": 1.06,
     "fuente_resolucion": "override"
   },
   "BLCO": {
@@ -248,7 +248,7 @@
     "moneda": "EUR",
     "titulos": 400.0,
     "coste_eur": 12220.44,
-    "precio_excel": 54.68,
+    "precio_excel": 55,
     "fuente_resolucion": "override"
   },
   "BMW": {
@@ -257,7 +257,7 @@
     "moneda": "EUR",
     "titulos": 120.0,
     "coste_eur": 10049.4,
-    "precio_excel": 56.96,
+    "precio_excel": 57.02,
     "fuente_resolucion": "override"
   },
   "BEI": {
@@ -293,7 +293,7 @@
     "moneda": "USD",
     "titulos": 150.0,
     "coste_eur": 7907.2006,
-    "precio_excel": 14.3,
+    "precio_excel": 14.31,
     "fuente_resolucion": "historico_symbols"
   },
   "BNP": {
@@ -302,7 +302,7 @@
     "moneda": "EUR",
     "titulos": 160.0,
     "coste_eur": 14690.2,
-    "precio_excel": 95.24,
+    "precio_excel": 94.52,
     "fuente_resolucion": "override"
   },
   "BNR": {
@@ -311,7 +311,7 @@
     "moneda": "EUR",
     "titulos": 195.0,
     "coste_eur": 11217.75,
-    "precio_excel": 56.92,
+    "precio_excel": 57.1,
     "fuente_resolucion": "override"
   },
   "AI": {
@@ -329,7 +329,7 @@
     "moneda": "EUR",
     "titulos": 6050.0,
     "coste_eur": 29604.4,
-    "precio_excel": 11.275,
+    "precio_excel": 11.235,
     "fuente_resolucion": "override"
   },
   "CZR": {
@@ -366,7 +366,7 @@
     "titulos": 27.0,
     "coste_eur": 14087.8256,
     "precio_excel": 563.4,
-    "fuente_resolucion": "fallback_usd_directo"
+    "fuente_resolucion": "historico_symbols"
   },
   "CLNX": {
     "yahoo": "CLNX.VI",
@@ -374,7 +374,7 @@
     "moneda": "EUR",
     "titulos": 352.0,
     "coste_eur": 10997.37,
-    "precio_excel": 26.05,
+    "precio_excel": 25.49,
     "fuente_resolucion": "override"
   },
   "CERT": {
@@ -410,7 +410,7 @@
     "moneda": "EUR",
     "titulos": 399.0,
     "coste_eur": 11002.53,
-    "precio_excel": 29.1,
+    "precio_excel": 29.5,
     "fuente_resolucion": "override"
   },
   "YOU": {
@@ -446,7 +446,7 @@
     "moneda": "EUR",
     "titulos": 240.0,
     "coste_eur": 12237.7,
-    "precio_excel": 73.7,
+    "precio_excel": 75.58,
     "fuente_resolucion": "override"
   },
   "AMV0": {
@@ -455,7 +455,7 @@
     "moneda": "EUR",
     "titulos": 120.0,
     "coste_eur": 3572.1,
-    "precio_excel": 29.1,
+    "precio_excel": 29.15,
     "fuente_resolucion": "override"
   },
   "ACA": {
@@ -464,7 +464,7 @@
     "moneda": "EUR",
     "titulos": 827.0,
     "coste_eur": 14942.35,
-    "precio_excel": 15.785,
+    "precio_excel": 15.685,
     "fuente_resolucion": "override"
   },
   "CRBP": {
@@ -500,7 +500,7 @@
     "moneda": "EUR",
     "titulos": 320.0,
     "coste_eur": 11295,
-    "precio_excel": 45.91,
+    "precio_excel": 45.54,
     "fuente_resolucion": "override"
   },
   "DHR": {
@@ -527,7 +527,7 @@
     "moneda": "EUR",
     "titulos": 1200.0,
     "coste_eur": 9783,
-    "precio_excel": 8.744,
+    "precio_excel": 8.74,
     "fuente_resolucion": "override"
   },
   "DB1": {
@@ -536,7 +536,7 @@
     "moneda": "EUR",
     "titulos": 45.0,
     "coste_eur": 10590,
-    "precio_excel": 322.6,
+    "precio_excel": 323.7,
     "fuente_resolucion": "override"
   },
   "XRAY": {
@@ -590,7 +590,7 @@
     "moneda": "EUR",
     "titulos": 1612.0,
     "coste_eur": 23474.25,
-    "precio_excel": 19.25,
+    "precio_excel": 19.38,
     "fuente_resolucion": "override"
   },
   "ENC": {
@@ -599,7 +599,7 @@
     "moneda": "EUR",
     "titulos": 9045.0,
     "coste_eur": 31623.23,
-    "precio_excel": 2.03,
+    "precio_excel": 2.024,
     "fuente_resolucion": "override"
   },
   "ENS": {
@@ -617,7 +617,7 @@
     "moneda": "EUR",
     "titulos": 85.0,
     "coste_eur": 15672.84,
-    "precio_excel": 171.1,
+    "precio_excel": 172.4,
     "fuente_resolucion": "override"
   },
   "EFX": {
@@ -644,7 +644,7 @@
     "moneda": "EUR",
     "titulos": 2000.0,
     "coste_eur": 8555,
-    "precio_excel": 0.702,
+    "precio_excel": 0.704,
     "fuente_resolucion": "override"
   },
   "EVK": {
@@ -653,7 +653,7 @@
     "moneda": "EUR",
     "titulos": 624.0,
     "coste_eur": 11986.44,
-    "precio_excel": 19.06,
+    "precio_excel": 19.15,
     "fuente_resolucion": "override"
   },
   "FAE": {
@@ -662,7 +662,7 @@
     "moneda": "EUR",
     "titulos": 17461.0,
     "coste_eur": 48684.41,
-    "precio_excel": 5.01,
+    "precio_excel": 4.985,
     "fuente_resolucion": "override"
   },
   "YACHT": {
@@ -671,7 +671,7 @@
     "moneda": "EUR",
     "titulos": 2529.0,
     "coste_eur": 8568.02,
-    "precio_excel": 2.744,
+    "precio_excel": 2.734,
     "fuente_resolucion": "override"
   },
   "FDR": {
@@ -680,7 +680,7 @@
     "moneda": "EUR",
     "titulos": 469.0,
     "coste_eur": 12016.4,
-    "precio_excel": 18.39,
+    "precio_excel": 18.43,
     "fuente_resolucion": "override"
   },
   "FIVN": {
@@ -725,7 +725,7 @@
     "moneda": "EUR",
     "titulos": 450.0,
     "coste_eur": 12867,
-    "precio_excel": 26,
+    "precio_excel": 26.06,
     "fuente_resolucion": "override"
   },
   "FUBO": {
@@ -770,7 +770,7 @@
     "moneda": "EUR",
     "titulos": 2165.0,
     "coste_eur": 14996.8,
-    "precio_excel": 3.105,
+    "precio_excel": 3.095,
     "fuente_resolucion": "override"
   },
   "GIII": {
@@ -788,7 +788,7 @@
     "moneda": "EUR",
     "titulos": 4000.0,
     "coste_eur": 13700,
-    "precio_excel": 2.73,
+    "precio_excel": 2.715,
     "fuente_resolucion": "override"
   },
   "GFS": {
@@ -806,7 +806,7 @@
     "moneda": "EUR",
     "titulos": 452.0,
     "coste_eur": 6536.9,
-    "precio_excel": 18.5,
+    "precio_excel": 18.65,
     "fuente_resolucion": "override"
   },
   "HBX": {
@@ -815,7 +815,7 @@
     "moneda": "EUR",
     "titulos": 1098.0,
     "coste_eur": 11989.37,
-    "precio_excel": 6.72,
+    "precio_excel": 6.73,
     "fuente_resolucion": "override"
   },
   "HFG": {
@@ -824,7 +824,7 @@
     "moneda": "EUR",
     "titulos": 1000.0,
     "coste_eur": 11445,
-    "precio_excel": 2.837,
+    "precio_excel": 2.779,
     "fuente_resolucion": "override"
   },
   "HRMY": {
@@ -869,7 +869,7 @@
     "moneda": "EUR",
     "titulos": 3051.0,
     "coste_eur": 14146.13,
-    "precio_excel": 23.39,
+    "precio_excel": 23.08,
     "fuente_resolucion": "override"
   },
   "ITX": {
@@ -878,7 +878,7 @@
     "moneda": "EUR",
     "titulos": 643.0,
     "coste_eur": 19030.21,
-    "precio_excel": 60.1,
+    "precio_excel": 60.12,
     "fuente_resolucion": "override"
   },
   "INW": {
@@ -887,7 +887,7 @@
     "moneda": "EUR",
     "titulos": 1000.0,
     "coste_eur": 9925.0,
-    "precio_excel": 7.61,
+    "precio_excel": 7.525,
     "fuente_resolucion": "override"
   },
   "COL": {
@@ -896,7 +896,7 @@
     "moneda": "EUR",
     "titulos": 1792.0,
     "coste_eur": 10014.21,
-    "precio_excel": 4.936,
+    "precio_excel": 4.914,
     "fuente_resolucion": "override"
   },
   "IAG": {
@@ -905,7 +905,7 @@
     "moneda": "EUR",
     "titulos": 5848.0,
     "coste_eur": 29933.626,
-    "precio_excel": 5.47,
+    "precio_excel": 5.44,
     "fuente_resolucion": "override"
   },
   "INTU": {
@@ -950,7 +950,7 @@
     "moneda": "EUR",
     "titulos": 418.0,
     "coste_eur": 9679.16,
-    "precio_excel": 35.26,
+    "precio_excel": 35.94,
     "fuente_resolucion": "override"
   },
   "JOBY": {
@@ -995,7 +995,7 @@
     "moneda": "EUR",
     "titulos": 124.0,
     "coste_eur": 5971.94,
-    "precio_excel": 65.25,
+    "precio_excel": 64.55,
     "fuente_resolucion": "override"
   },
   "LEG": {
@@ -1031,7 +1031,7 @@
     "moneda": "EUR",
     "titulos": 9416.0,
     "coste_eur": 11016.106,
-    "precio_excel": 1.272,
+    "precio_excel": 1.286,
     "fuente_resolucion": "override"
   },
   "LDOS": {
@@ -1049,7 +1049,7 @@
     "moneda": "EUR",
     "titulos": 10000.0,
     "coste_eur": 15520.77,
-    "precio_excel": 1.911,
+    "precio_excel": 1.907,
     "fuente_resolucion": "override"
   },
   "MARA": {
@@ -1094,7 +1094,7 @@
     "moneda": "EUR",
     "titulos": 1465.0,
     "coste_eur": 14982.3,
-    "precio_excel": 12.17,
+    "precio_excel": 12.03,
     "fuente_resolucion": "override"
   },
   "MFEA": {
@@ -1103,7 +1103,7 @@
     "moneda": "EUR",
     "titulos": 3153.0,
     "coste_eur": 14657.532,
-    "precio_excel": 1.822,
+    "precio_excel": 1.818,
     "fuente_resolucion": "override"
   },
   "MSFT": {
@@ -1139,7 +1139,7 @@
     "moneda": "EUR",
     "titulos": 220.0,
     "coste_eur": 13131.68,
-    "precio_excel": 38.37,
+    "precio_excel": 38.48,
     "fuente_resolucion": "override"
   },
   "MNRO": {
@@ -1157,7 +1157,7 @@
     "moneda": "EUR",
     "titulos": 489.0,
     "coste_eur": 12997.72,
-    "precio_excel": 31.84,
+    "precio_excel": 31.9,
     "fuente_resolucion": "override"
   },
   "NEOV": {
@@ -1184,7 +1184,7 @@
     "moneda": "EUR",
     "titulos": 2000.0,
     "coste_eur": 11946,
-    "precio_excel": 4.339,
+    "precio_excel": 4.243,
     "fuente_resolucion": "override"
   },
   "NVDA": {
@@ -1202,7 +1202,7 @@
     "moneda": "EUR",
     "titulos": 30063.0,
     "coste_eur": 9999.856,
-    "precio_excel": 0.3478,
+    "precio_excel": 0.3548,
     "fuente_resolucion": "override"
   },
   "OGN": {
@@ -1238,7 +1238,7 @@
     "moneda": "EUR",
     "titulos": 7676.0,
     "coste_eur": 27336.856,
-    "precio_excel": 2.45,
+    "precio_excel": 2.47,
     "fuente_resolucion": "override"
   },
   "PGY": {
@@ -1265,7 +1265,7 @@
     "moneda": "EUR",
     "titulos": 581.0,
     "coste_eur": 28821.452,
-    "precio_excel": 59.25,
+    "precio_excel": 58.6,
     "fuente_resolucion": "override"
   },
   "POOL": {
@@ -1283,14 +1283,14 @@
     "moneda": "EUR",
     "titulos": 403.0,
     "coste_eur": 15252.43,
-    "precio_excel": 22.81,
+    "precio_excel": 23.36,
     "fuente_resolucion": "override"
   },
   "PRZO": {
     "yahoo": "PRZO",
     "mic": null,
     "moneda": "USD",
-    "titulos": 3378.0,
+    "titulos": 168.9,
     "coste_eur": 4365.8067,
     "precio_excel": 0.2518,
     "fuente_resolucion": "override"
@@ -1301,7 +1301,7 @@
     "moneda": "EUR",
     "titulos": 200.0,
     "coste_eur": 13758,
-    "precio_excel": 72.66,
+    "precio_excel": 72.88,
     "fuente_resolucion": "override"
   },
   "POWL": {
@@ -1319,7 +1319,7 @@
     "moneda": "EUR",
     "titulos": 910.0,
     "coste_eur": 16114.03,
-    "precio_excel": 23,
+    "precio_excel": 22.94,
     "fuente_resolucion": "override"
   },
   "REP": {
@@ -1328,7 +1328,7 @@
     "moneda": "EUR",
     "titulos": 2947.0,
     "coste_eur": 29511.684,
-    "precio_excel": 28.76,
+    "precio_excel": 28.04,
     "fuente_resolucion": "override"
   },
   "RGTI": {
@@ -1346,7 +1346,7 @@
     "moneda": "EUR",
     "titulos": 15.0,
     "coste_eur": 15225,
-    "precio_excel": 773,
+    "precio_excel": 780,
     "fuente_resolucion": "override"
   },
   "SCYR": {
@@ -1355,7 +1355,7 @@
     "moneda": "EUR",
     "titulos": 8253.0,
     "coste_eur": 15019.72,
-    "precio_excel": 4.374,
+    "precio_excel": 4.358,
     "fuente_resolucion": "override"
   },
   "SPM": {
@@ -1364,7 +1364,7 @@
     "moneda": "EUR",
     "titulos": 4795.0,
     "coste_eur": 11087.065,
-    "precio_excel": 5.128,
+    "precio_excel": 5.124,
     "fuente_resolucion": "override"
   },
   "SGO": {
@@ -1373,7 +1373,7 @@
     "moneda": "EUR",
     "titulos": 200.0,
     "coste_eur": 15540.79,
-    "precio_excel": 74.86,
+    "precio_excel": 75.08,
     "fuente_resolucion": "override"
   },
   "SANA": {
@@ -1391,7 +1391,7 @@
     "moneda": "EUR",
     "titulos": 119.0,
     "coste_eur": 9999.1,
-    "precio_excel": 99.45,
+    "precio_excel": 98.14,
     "fuente_resolucion": "override"
   },
   "SAP": {
@@ -1400,7 +1400,7 @@
     "moneda": "EUR",
     "titulos": 45.0,
     "coste_eur": 12162.75,
-    "precio_excel": 193.26,
+    "precio_excel": 193.1,
     "fuente_resolucion": "override"
   },
   "S": {
@@ -1418,7 +1418,7 @@
     "moneda": "EUR",
     "titulos": 180.0,
     "coste_eur": 9112.2,
-    "precio_excel": 44.54,
+    "precio_excel": 44.3,
     "fuente_resolucion": "override"
   },
   "LIGHT": {
@@ -1427,7 +1427,7 @@
     "moneda": "EUR",
     "titulos": 530.0,
     "coste_eur": 11982.4,
-    "precio_excel": 14.8,
+    "precio_excel": 14.68,
     "fuente_resolucion": "override"
   },
   "SIX2": {
@@ -1436,7 +1436,7 @@
     "moneda": "EUR",
     "titulos": 200.0,
     "coste_eur": 14815,
-    "precio_excel": 76,
+    "precio_excel": 76.25,
     "fuente_resolucion": "override"
   },
   "S92": {
@@ -1445,7 +1445,7 @@
     "moneda": "EUR",
     "titulos": 155.0,
     "coste_eur": 9609.5,
-    "precio_excel": 49.1,
+    "precio_excel": 49.02,
     "fuente_resolucion": "override"
   },
   "SNDL": {
@@ -1472,7 +1472,7 @@
     "moneda": "EUR",
     "titulos": 2141.0,
     "coste_eur": 11496.76,
-    "precio_excel": 0.428,
+    "precio_excel": 0.452,
     "fuente_resolucion": "override"
   },
   "SPT": {
@@ -1499,7 +1499,7 @@
     "moneda": "EUR",
     "titulos": 4204.0,
     "coste_eur": 13220.3112,
-    "precio_excel": 1.65,
+    "precio_excel": 1.635,
     "fuente_resolucion": "override"
   },
   "SF": {
@@ -1517,7 +1517,7 @@
     "moneda": "EUR",
     "titulos": 786.0,
     "coste_eur": 10012.92,
-    "precio_excel": 3.0045,
+    "precio_excel": 2.9425,
     "fuente_resolucion": "override"
   },
   "SYENS": {
@@ -1526,7 +1526,7 @@
     "moneda": "EUR",
     "titulos": 127.0,
     "coste_eur": 11012.2,
-    "precio_excel": 82.25,
+    "precio_excel": 81.95,
     "fuente_resolucion": "override"
   },
   "SY1": {
@@ -1535,7 +1535,7 @@
     "moneda": "EUR",
     "titulos": 100.0,
     "coste_eur": 10158,
-    "precio_excel": 99.9,
+    "precio_excel": 99.02,
     "fuente_resolucion": "override"
   },
   "SNDX": {
@@ -1553,7 +1553,7 @@
     "moneda": "EUR",
     "titulos": 340.0,
     "coste_eur": 12561,
-    "precio_excel": 34.68,
+    "precio_excel": 34.76,
     "fuente_resolucion": "override"
   },
   "TPRO": {
@@ -1580,7 +1580,7 @@
     "moneda": "EUR",
     "titulos": 4628.0,
     "coste_eur": 20019.2248,
-    "precio_excel": 3.483,
+    "precio_excel": 3.409,
     "fuente_resolucion": "override"
   },
   "TEP": {
@@ -1589,7 +1589,7 @@
     "moneda": "EUR",
     "titulos": 89.0,
     "coste_eur": 11526.95,
-    "precio_excel": 67.04,
+    "precio_excel": 66.66,
     "fuente_resolucion": "override"
   },
   "COO": {
@@ -1643,7 +1643,7 @@
     "moneda": "EUR",
     "titulos": 7987.0,
     "coste_eur": 26001.9,
-    "precio_excel": 2.66,
+    "precio_excel": 2.62,
     "fuente_resolucion": "override"
   },
   "TRG": {
@@ -1661,7 +1661,7 @@
     "moneda": "EUR",
     "titulos": 1500.0,
     "coste_eur": 11583,
-    "precio_excel": 7.62,
+    "precio_excel": 7.496,
     "fuente_resolucion": "override"
   },
   "TVTX": {
@@ -1715,7 +1715,7 @@
     "moneda": "EUR",
     "titulos": 311.0,
     "coste_eur": 10949.76,
-    "precio_excel": 21.04,
+    "precio_excel": 20.94,
     "fuente_resolucion": "override"
   },
   "VRLA": {
@@ -1724,7 +1724,7 @@
     "moneda": "EUR",
     "titulos": 460.0,
     "coste_eur": 14673.2,
-    "precio_excel": 18.9,
+    "precio_excel": 18.8,
     "fuente_resolucion": "override"
   },
   "VFC": {
@@ -1751,7 +1751,7 @@
     "moneda": "EUR",
     "titulos": 98.0,
     "coste_eur": 9990,
-    "precio_excel": 119.1,
+    "precio_excel": 118.2,
     "fuente_resolucion": "override"
   },
   "VIS": {
@@ -1760,7 +1760,7 @@
     "moneda": "EUR",
     "titulos": 362.0,
     "coste_eur": 19947.09,
-    "precio_excel": 53.5,
+    "precio_excel": 53.3,
     "fuente_resolucion": "override"
   },
   "VNA": {
@@ -1769,7 +1769,7 @@
     "moneda": "EUR",
     "titulos": 1353.0,
     "coste_eur": 26955.2,
-    "precio_excel": 18.225,
+    "precio_excel": 18.365,
     "fuente_resolucion": "override"
   },
   "WCH": {
@@ -1823,7 +1823,7 @@
     "moneda": "EUR",
     "titulos": 175.0,
     "coste_eur": 13393.0,
-    "precio_excel": 9.998,
+    "precio_excel": 9.999,
     "fuente_resolucion": "override"
   },
   "ZAL": {
