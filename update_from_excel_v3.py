@@ -375,18 +375,19 @@ def asegurar_serie_latentes():
 
 
 def leer_tipo_irpf():
-    """Tipo fiscal medio real: IRPF!E40, la misma celda que alimenta AA1 de la
-    hoja 2026 ('TIPO FISCAL'). Si no se puede leer, se deja el que ya hubiera."""
+    """Tipo fiscal medio real: 2026!AA1 ('TIPO FISCAL'), el mismo que usa el
+    Excel para el neto de cada venta (columna Z). Hoy viene de IRPF!E43.
+    Si no se puede leer, se deja el que ya hubiera."""
     try:
         wb = openpyxl.load_workbook(open(str(EXCEL), "rb"), read_only=True, data_only=True)
-        v = wb["IRPF"].cell(40, 5).value
+        v = wb["2026"].cell(1, 27).value   # 2026!AA1 'TIPO FISCAL'
         wb.close()
         if isinstance(v, (int, float)) and 0 < v < 1:
-            print(f"✅ Tipo fiscal leido de IRPF!E40: {v*100:.4f}%")
+            print(f"✅ Tipo fiscal leido de 2026!AA1: {v*100:.4f}%")
             return float(v)
-        print(f"⚠️  IRPF!E40 no es un tipo valido ({v!r}), se mantiene el anterior")
+        print(f"⚠️  2026!AA1 no es un tipo valido ({v!r}), se mantiene el anterior")
     except Exception as e:
-        print(f"⚠️  No se puede leer IRPF!E40 ({e}), se mantiene el anterior")
+        print(f"⚠️  No se puede leer 2026!AA1 ({e}), se mantiene el anterior")
     return None
 
 
@@ -405,6 +406,15 @@ def inyectar_tipo_irpf(html):
     return html
 
 
+def _fin_dividendos(row):
+    """True en la fila 'total' o en 'Devoluciones capital' de 'dividendos 26':
+    ahi acaban los dividendos; lo de debajo no es dividendo."""
+    a = row[0]
+    f = row[5] if len(row) > 5 else None
+    return ((isinstance(a, str) and 'devoluciones' in _sin_acentos(a)) or
+            (isinstance(f, str) and _sin_acentos(f) == 'total'))
+
+
 def leer_dividendos_brutos():
     """Dividendos del año en curso: col A fecha, col H Total Bruto (ya en euros)."""
     try:
@@ -418,6 +428,8 @@ def leer_dividendos_brutos():
     anio = datetime.now().year
     out = []
     for row in wb["dividendos 26"].iter_rows(min_row=4, max_row=600, max_col=10, values_only=True):
+        if _fin_dividendos(row):
+            break
         f, bruto = row[0], row[7]
         if isinstance(f, datetime) and isinstance(bruto, (int, float)) and f.year == anio:
             out.append({"fecha": f.strftime("%Y-%m-%d"), "bruto": round(float(bruto), 2)})
@@ -598,16 +610,19 @@ def leer_diana(wb, tickers_vivos):
       Col AF = objetivo consenso analistas ('Investing2')
     Devuelve dos dicts: objetivos (AC) y objetivos_analistas (AF).
     """
-    if 'DIANA' not in wb.sheetnames:
+    hoja = next((h for h in ('DIANA 2', 'DIANA') if h in wb.sheetnames), None)
+    if not hoja:
+        print("❌ No hay pestaña 'DIANA 2' ni 'DIANA': la app se queda sin objetivos")
         return {}, {}
-    ws = wb['DIANA']
+    ws = wb[hoja]
     objetivos = {}
     objetivos_analistas = {}
-    for row in range(12, 221):
+    for row in range(12, 1000):
         ticker = ws[f'B{row}'].value
         objetivo = ws[f'AC{row}'].value
         objetivo_af = ws[f'AF{row}'].value
-        if not ticker or not isinstance(ticker, str): continue
+        if not ticker or not isinstance(ticker, str) or not ticker.strip():
+            break  # primera fila vacia = fin de la lista (debajo va el bloque 2026)
         ticker = ticker.strip()
         if ticker not in tickers_vivos: continue
         # Objetivo personal (AC) — solo la primera aparición del ticker
@@ -642,7 +657,12 @@ def leer_proximas_compras(wb):
 
     _vacias = 0
     for row in range(2, 500):  # fila 2 en adelante; salta filas vacias sueltas
+        _col_a = ws.cell(row=row, column=1).value
+        if isinstance(_col_a, str) and 'PRE-MARKET' in _col_a.upper():
+            break  # debajo va la tabla de pre-market: no son compras nuevas
         symbol_raw = ws.cell(row=row, column=2).value   # B = ticker
+        if isinstance(symbol_raw, str) and symbol_raw.strip().upper() == 'TCKR':
+            continue  # fila de cabecera
         if not symbol_raw or not isinstance(symbol_raw, str) or not symbol_raw.strip():
             _vacias += 1
             if _vacias >= 10:
@@ -689,7 +709,7 @@ def leer_proximas_compras(wb):
         banco_raw    = ws.cell(row=row, column=21).value  # U = Banco
         p_cond_raw   = ws.cell(row=row, column=24).value  # X = P. condición
         p_max_raw    = ws.cell(row=row, column=25).value  # Y = Precio Max.
-        objetivo_raw = ws.cell(row=row, column=8).value   # H = Investing (objetivo)
+        objetivo_raw = ws.cell(row=row, column=32).value  # AF = Investing2 (objetivo analistas)
 
         def fmt_val(v):
             if v is None or v == '-' or (isinstance(v, str) and ('#' in v or not v.strip())):
@@ -739,10 +759,28 @@ def leer_excel_con_mic():
     # Leer datos pestaña Mensual
     try:
         ws_m = wb['Mensual']
-        bruto_anual = ws_m['B25'].value or 0
-        neto_anual = ws_m['B31'].value or 0
-        equiv_bruto = ws_m['B39'].value or 0
-        neto_mensual = ws_m['C37'].value or 0
+        # Filas buscadas por el texto de la columna A (como EJECUCIONES en la
+        # hoja 2026): si se mueven filas en Mensual, se siguen encontrando.
+        def _fila_mensual(texto):
+            for r in range(1, 200):
+                v = ws_m.cell(row=r, column=1).value
+                if isinstance(v, str) and _sin_acentos(v).startswith(texto):
+                    return r
+            raise ValueError(f"no encuentro '{texto}' en la columna A de Mensual")
+        def _num(celda):
+            v = ws_m[celda].value
+            if not isinstance(v, (int, float)):
+                raise ValueError(f"Mensual!{celda} no es un numero ({v!r})")
+            return v
+        f_bruto  = _fila_mensual("total bruto del ano")
+        f_neto   = _fila_mensual("neto real del ano")
+        f_equiv  = _fila_mensual("sueldo bruto equivalente (nomina)")
+        f_sueldo = _fila_mensual("este ano (")
+        bruto_anual  = _num(f"B{f_bruto}")
+        neto_anual   = _num(f"B{f_neto}")
+        equiv_bruto  = _num(f"B{f_equiv}")
+        neto_mensual = _num(f"C{f_sueldo}")   # 14 pagas
+        print(f"✅ Mensual: bruto B{f_bruto} · neto B{f_neto} · equivalente B{f_equiv} · 12p B{f_sueldo} · 14p C{f_sueldo}")
         # Plusvalías realizadas esta semana (no incluidas en F57 hasta el sábado)
         from datetime import date, timedelta
         hoy_d = date.today()
@@ -754,7 +792,7 @@ def leer_excel_con_mic():
             plusv = ws_ej.cell(row=row, column=25).value
             if fecha_v and hasattr(fecha_v, 'date') and fecha_v.date() >= lunes_d and plusv:
                 plusv_semana += plusv
-        sueldo_mensual_bruto = ws_m['B37'].value or 0
+        sueldo_mensual_bruto = _num(f"B{f_sueldo}")   # 12 pagas
         neto_anual_nomina = neto_mensual * 14
 
         # Promedios netos 2024/2026 desde pestaña Histórico
@@ -824,7 +862,7 @@ def leer_excel_con_mic():
             'plusv_hoy': round(plusv_hoy, 2),
         }
     except Exception as e:
-        print(f"Warning: no se pudo leer pestaña Mensual: {e}")
+        print(f"❌ Pestaña Mensual de la app SIN actualizar: {e}")
         mensual_data = None
 
 
@@ -1346,8 +1384,7 @@ def leer_rendimiento_cartera():
             if meses.get(row[3], 0) == mes_hoy:
                 total_mes = row[5]
             total_anual += row[5]
-    ws_irpf = wb['IRPF']
-    tipo_irpf = ws_irpf.cell(40, 5).value or 0.20925
+    tipo_irpf = wb['2026'].cell(1, 27).value or 0.20925   # 2026!AA1 = TIPO FISCAL
     return {'mes': total_mes, 'mes_n': total_mes*(1-tipo_irpf), 'anual': total_anual, 'anual_n': total_anual*(1-tipo_irpf)}
 
 def leer_ganancias_realizadas():
@@ -1371,6 +1408,8 @@ def leer_ganancias_realizadas():
 
     ws2 = wb["dividendos 26"]
     for row in ws2.iter_rows(min_row=5, max_row=500, values_only=True):
+        if _fin_dividendos(row):
+            break
         fecha, bruta, neta = row[0], row[7], row[8]
         if not fecha or not isinstance(fecha, datetime) or not bruta or not neta: continue
         if fecha.year != hoy.year: continue
@@ -1854,7 +1893,7 @@ def leer_bancos_excel():
             usd = round(float(row[11]), 2) if isinstance(row[11], (int, float)) else None  # col L
             if nombre.upper() == 'TOTAL':
                 total = {'eur': eur, 'usd': usd}
-                continue
+                break  # debajo va el resumen SALDO FINAL POR BANCO
             bancos.append({'nombre': nombre, 'eur': eur, 'usd': usd})
         print(f'✅ Bancos leidos del Excel (F=€, L=$): {[b["nombre"] for b in bancos]}')
         return {'bancos': bancos, 'total': total}
