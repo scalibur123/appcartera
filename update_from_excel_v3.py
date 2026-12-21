@@ -415,6 +415,18 @@ def _fin_dividendos(row):
             (isinstance(f, str) and _sin_acentos(f) == 'total'))
 
 
+def _fecha_dividendo(f, anio):
+    """Todo lo de 'dividendos 26' es del año en curso, igual que en Mensual, que
+    suma por bloques de mes. Si una fecha trae otro año (2025 por error), se usa
+    el año en curso con el mismo dia y mes."""
+    if f.year == anio:
+        return f
+    try:
+        return f.replace(year=anio)
+    except ValueError:   # 29 de febrero
+        return f.replace(year=anio, day=28)
+
+
 def leer_dividendos_brutos():
     """Dividendos del año en curso: col A fecha, col H Total Bruto (ya en euros)."""
     try:
@@ -431,6 +443,8 @@ def leer_dividendos_brutos():
         if _fin_dividendos(row):
             break
         f, bruto = row[0], row[7]
+        if isinstance(f, datetime):
+            f = _fecha_dividendo(f, anio)
         if isinstance(f, datetime) and isinstance(bruto, (int, float)) and f.year == anio:
             out.append({"fecha": f.strftime("%Y-%m-%d"), "bruto": round(float(bruto), 2)})
     wb.close()
@@ -1412,6 +1426,7 @@ def leer_ganancias_realizadas():
             break
         fecha, bruta, neta = row[0], row[7], row[8]
         if not fecha or not isinstance(fecha, datetime) or not bruta or not neta: continue
+        fecha = _fecha_dividendo(fecha, hoy.year)
         if fecha.year != hoy.year: continue
         r["ani_b"] += bruta; r["ani_n"] += neta
         if fecha >= inicio_mes: r["mes_b"] += bruta; r["mes_n"] += neta
